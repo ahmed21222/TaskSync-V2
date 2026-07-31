@@ -1,0 +1,314 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidTimestamp(value) {
+      // Positive UTC milliseconds since the Unix epoch, capped at year 9999.
+      return value is number
+        && value > 0
+        && value <= 253402300799999;
+    }
+
+    function isNonEmptyString(value, maximumLength) {
+      return value is string
+        && value.size() > 0
+        && value.matches('.*[^ ].*')
+        && value.size() <= maximumLength;
+    }
+
+    function isOptionalString(data, field, maximumLength) {
+      return !data.keys().hasAny([field])
+        || (data[field] is string && data[field].size() <= maximumLength);
+    }
+
+    function isOptionalTimestamp(data, field) {
+      return !data.keys().hasAny([field])
+        || isValidTimestamp(data[field]);
+    }
+
+    function hasValidRecordTimes(data) {
+      return isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt)
+        && data.updatedAt >= data.createdAt
+        && (data.deletedAt == null
+          || (isValidTimestamp(data.deletedAt)
+            && data.deletedAt >= data.createdAt
+            && data.deletedAt <= data.updatedAt));
+    }
+
+    function isValidProfile(data, uid) {
+      return data.keys().hasOnly([
+          'uid',
+          'fullName',
+          'email',
+          'phone',
+          'username',
+          'createdAt',
+          'updatedAt',
+          'accountSetupStatus'
+        ])
+        && data.keys().hasAll([
+          'uid',
+          'fullName',
+          'email',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == uid
+        && isNonEmptyString(data.fullName, 120)
+        && isNonEmptyString(data.email, 320)
+        && data.email.matches('.*@.*')
+        && isOptionalString(data, 'phone', 32)
+        && isOptionalString(data, 'username', 64)
+        && isOptionalTimestamp(data, 'createdAt')
+        && isValidTimestamp(data.updatedAt)
+        && (!data.keys().hasAny(['createdAt'])
+          || data.updatedAt >= data.createdAt)
+        && (!data.keys().hasAny(['accountSetupStatus'])
+          || data.accountSetupStatus in [
+            'pending',
+            'complete',
+            'requires_attention'
+          ]);
+    }
+
+    function isValidProject(data, uid, projectId) {
+      return data.keys().hasOnly([
+          'stableId',
+          'ownerUid',
+          'title',
+          'members',
+          'status',
+          'progress',
+          'createdAt',
+          'updatedAt',
+          'deletedAt',
+          'syncStatus'
+        ])
+        && data.keys().hasAll([
+          'stableId',
+          'ownerUid',
+          'title',
+          'members',
+          'status',
+          'progress',
+          'createdAt',
+          'updatedAt',
+          'deletedAt',
+          'syncStatus'
+        ])
+        && data.stableId is string
+        && data.stableId == projectId
+        && data.ownerUid is string
+        && data.ownerUid == uid
+        && isNonEmptyString(data.title, 200)
+        && data.members is int
+        && data.members >= 0
+        && data.members <= 10000
+        && data.status in [
+          'active',
+          'at_risk',
+          'completed',
+          'archived'
+        ]
+        && data.progress is int
+        && data.progress >= 0
+        && data.progress <= 100
+        && hasValidRecordTimes(data)
+        && data.syncStatus == 'synced';
+    }
+
+    function isValidTask(data, uid, taskId) {
+      return data.keys().hasOnly([
+          'stableId',
+          'ownerUid',
+          'projectId',
+          'title',
+          'squad',
+          'status',
+          'dueDate',
+          'priority',
+          'assignee',
+          'createdAt',
+          'updatedAt',
+          'deletedAt',
+          'syncStatus'
+        ])
+        && data.keys().hasAll([
+          'stableId',
+          'ownerUid',
+          'projectId',
+          'title',
+          'squad',
+          'status',
+          'dueDate',
+          'priority',
+          'assignee',
+          'createdAt',
+          'updatedAt',
+          'deletedAt',
+          'syncStatus'
+        ])
+        && data.stableId is string
+        && data.stableId == taskId
+        && data.ownerUid is string
+        && data.ownerUid == uid
+        && isNonEmptyString(data.projectId, 1500)
+        && isNonEmptyString(data.title, 200)
+        && data.squad is string
+        && data.squad.size() <= 120
+        && data.status in [
+          'pending',
+          'in_progress',
+          'completed',
+          'overdue'
+        ]
+        && data.dueDate is string
+        && data.dueDate.size() <= 64
+        && (data.deletedAt != null
+          || data.dueDate.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'))
+        && data.priority in [
+          'high',
+          'medium',
+          'low'
+        ]
+        && data.assignee is string
+        && data.assignee.size() <= 120
+        && hasValidRecordTimes(data)
+        && data.syncStatus == 'synced';
+    }
+
+    function preservesProfileIdentity(data, oldData, uid) {
+      return (!oldData.keys().hasAny(['uid'])
+          || data.uid == oldData.uid
+          || data.uid == uid)
+        && (!oldData.keys().hasAny(['createdAt'])
+          || !isValidTimestamp(oldData.createdAt)
+          || data.createdAt == oldData.createdAt);
+    }
+
+    function preservesRecordIdentity(data, oldData, uid, recordId) {
+      return (!oldData.keys().hasAny(['stableId'])
+          || data.stableId == oldData.stableId
+          || data.stableId == recordId)
+        && (!oldData.keys().hasAny(['ownerUid'])
+          || data.ownerUid == oldData.ownerUid
+          || data.ownerUid == uid)
+        && (!oldData.keys().hasAny(['createdAt'])
+          || !isValidTimestamp(oldData.createdAt)
+          || data.createdAt == oldData.createdAt);
+    }
+
+    function hasNewerProjectOrTaskVersion(data, oldData) {
+      return !oldData.keys().hasAny(['updatedAt'])
+        || !(oldData.updatedAt is number)
+        || oldData.updatedAt <= 0
+        || data.updatedAt > oldData.updatedAt
+        || data == oldData
+        // A legacy record may acquire the required sync metadata without
+        // fabricating a later business edit.
+        || (!oldData.keys().hasAll([
+            'stableId',
+            'ownerUid',
+            'createdAt',
+            'updatedAt',
+            'deletedAt',
+            'syncStatus'
+          ])
+          && data.updatedAt >= oldData.updatedAt);
+    }
+
+    function preservesDeletionState(data, oldData) {
+      // Once written, a tombstone is permanent and may only move forward.
+      return !oldData.keys().hasAny(['deletedAt'])
+        || oldData.deletedAt == null
+        || !(oldData.deletedAt is number)
+        || oldData.deletedAt <= 0
+        || (data.deletedAt != null
+          && data.deletedAt >= oldData.deletedAt);
+    }
+
+    function hasLiveProject(uid, projectId) {
+      // One access call per live task. Client task batches are capped at 20 so
+      // multi-document rule evaluation remains inside Firestore's access limit.
+      let project = get(
+        /databases/$(database)/documents/users/$(uid)/projects/$(projectId)
+      ).data;
+      return project != null
+        && (!project.keys().hasAny(['deletedAt'])
+          || project.deletedAt == null);
+    }
+
+    match /users/{uid} {
+      // Owner reads and deletes remain available for legacy profile documents.
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isValidProfile(request.resource.data, uid);
+      allow update: if isOwner(uid)
+        && isValidProfile(request.resource.data, uid)
+        && preservesProfileIdentity(request.resource.data, resource.data, uid)
+        && (!resource.data.keys().hasAny(['updatedAt'])
+          || !(resource.data.updatedAt is number)
+          || resource.data.updatedAt <= 0
+          || request.resource.data.updatedAt >= resource.data.updatedAt);
+
+      match /projects/{projectId} {
+        // Legacy documents remain readable; deletions must use tombstones.
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && isValidProject(request.resource.data, uid, projectId);
+        allow update: if isOwner(uid)
+          && isValidProject(request.resource.data, uid, projectId)
+          && preservesRecordIdentity(
+            request.resource.data,
+            resource.data,
+            uid,
+            projectId
+          )
+          && preservesDeletionState(request.resource.data, resource.data)
+          && hasNewerProjectOrTaskVersion(
+            request.resource.data,
+            resource.data
+          );
+      }
+
+      match /tasks/{taskId} {
+        // Legacy documents remain readable; deletions must use tombstones.
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && isValidTask(request.resource.data, uid, taskId)
+          && (request.resource.data.deletedAt != null
+            || hasLiveProject(uid, request.resource.data.projectId));
+        allow update: if isOwner(uid)
+          && isValidTask(request.resource.data, uid, taskId)
+          && (request.resource.data.deletedAt != null
+            || hasLiveProject(uid, request.resource.data.projectId))
+          && preservesRecordIdentity(
+            request.resource.data,
+            resource.data,
+            uid,
+            taskId
+          )
+          && preservesDeletionState(request.resource.data, resource.data)
+          && hasNewerProjectOrTaskVersion(
+            request.resource.data,
+            resource.data
+          );
+      }
+
+      // Do not grant access to undeclared subcollections.
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Everything outside the per-user schema is denied by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

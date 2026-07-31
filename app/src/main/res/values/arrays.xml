@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="priority_levels">
+        <item>@string/priority_high_label</item>
+        <item>@string/priority_medium_label</item>
+        <item>@string/priority_low_label</item>
+    </string-array>
+    <string-array name="status_levels">
+        <item>@string/status_project_active</item>
+        <item>@string/status_project_at_risk</item>
+        <item>@string/status_project_completed</item>
+        <item>@string/status_project_archived</item>
+    </string-array>
+    <string-array name="task_status_levels">
+        <item>@string/status_task_pending</item>
+        <item>@string/status_task_in_progress</item>
+        <item>@string/status_task_completed</item>
+        <item>@string/status_task_overdue</item>
+    </string-array>
+</resources>

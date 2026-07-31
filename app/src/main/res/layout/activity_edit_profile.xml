@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.TaskSync.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/space_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_margin">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    style="@style/Widget.TaskSync.Toolbar.Icon"
+                    android:layout_alignParentStart="true"
+                    android:contentDescription="@string/back"
+                    android:src="@drawable/ic_back" />
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    style="@style/TextAppearance.TaskSync.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/min_touch_target"
+                    android:layout_alignParentEnd="true"
+                    android:layout_toEndOf="@id/btnBack"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="@dimen/min_touch_target"
+                    android:text="@string/edit_profile" />
+            </RelativeLayout>
+
+            <FrameLayout
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_20"
+                android:background="@drawable/bg_avatar_circle">
+
+                <ImageView
+                    android:id="@+id/imgAvatar"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_profile"
+                    app:tint="@color/interactive_emphasis" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvProfileName"
+                style="@style/TextAppearance.TaskSync.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="@string/full_name" />
+
+            <TextView
+                android:id="@+id/tvProfileUsernameTop"
+                style="@style/TextAppearance.TaskSync.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/username" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stroke_thin"
+                android:layout_marginTop="@dimen/space_20"
+                android:background="@color/border_default" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_20"
+                android:labelFor="@id/etProfileFullName"
+                android:text="@string/full_name" />
+
+            <EditText
+                android:id="@+id/etProfileFullName"
+                style="@style/Widget.TaskSync.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:autofillHints="personName"
+                android:imeOptions="actionNext"
+                android:inputType="textCapWords|textPersonName" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/etProfilePhone"
+                android:text="@string/phone_number" />
+
+            <EditText
+                android:id="@+id/etProfilePhone"
+                style="@style/Widget.TaskSync.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:autofillHints="phone"
+                android:imeOptions="actionNext"
+                android:inputType="phone" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/etProfileEmail"
+                android:text="@string/email" />
+
+            <EditText
+                android:id="@+id/etProfileEmail"
+                style="@style/Widget.TaskSync.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:autofillHints="emailAddress"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:textDirection="ltr" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/etProfileUsername"
+                android:text="@string/username_2" />
+
+            <EditText
+                android:id="@+id/etProfileUsername"
+                style="@style/Widget.TaskSync.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:autofillHints="username"
+                android:imeOptions="actionDone"
+                android:inputType="textNoSuggestions|textVisiblePassword" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProfileSave"
+                style="@style/Widget.TaskSync.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/save_changes" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</ScrollView>

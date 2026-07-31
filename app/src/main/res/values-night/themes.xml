@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.TaskSyncProjectManagementApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryVariant">@color/brand_secondary</item>
+        <item name="colorOnPrimary">@color/on_brand_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorSecondaryVariant">@color/brand_primary</item>
+        <item name="colorOnSecondary">@color/on_brand_secondary</item>
+        <item name="android:colorBackground">@color/surface_background</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_background</item>
+        <item name="colorSurfaceContainerLow">@color/surface_card</item>
+        <item name="colorSurfaceContainer">@color/surface_card</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_secondary</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_secondary</item>
+        <item name="colorSurfaceBright">@color/surface_card</item>
+        <item name="colorSurfaceDim">@color/surface_background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_secondary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/border_default</item>
+        <item name="colorError">@color/status_error</item>
+        <item name="colorOnError">@color/on_status_error</item>
+        <item name="colorErrorContainer">@color/status_error_container</item>
+        <item name="android:colorAccent">@color/brand_secondary</item>
+        <item name="colorControlActivated">@color/brand_secondary</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="android:windowBackground">@color/surface_background</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+        <item name="android:statusBarColor">@color/surface_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="android:datePickerDialogTheme">@style/CustomDatePickerDialog</item>
+        <item name="materialButtonStyle">@style/Widget.TaskSync.Button.Primary</item>
+        <item name="materialCardViewStyle">@style/Widget.TaskSync.Card</item>
+        <item name="textInputStyle">@style/Widget.TaskSync.InputLayout</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.TaskSync.MaterialAlertDialog</item>
+    </style>
+
+    <style name="Theme.TaskSyncProjectManagementApp.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/surface_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/tasksync_launcher_foreground</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Theme.TaskSyncProjectManagementApp</item>
+    </style>
+
+    <style name="CustomDatePickerDialog" parent="Theme.Material3.Dark.Dialog.Alert">
+        <item name="colorPrimary">@color/brand_secondary</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="android:colorAccent">@color/brand_secondary</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/surface_card</item>
+        <item name="android:windowBackground">@color/surface_card</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:datePickerStyle">@style/Widget.TaskSync.DatePicker</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/Widget.TaskSync.DialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/Widget.TaskSync.DialogButton</item>
+    </style>
+</resources>

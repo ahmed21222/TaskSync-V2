@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.TaskSync.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/space_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_margin">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    style="@style/Widget.TaskSync.Toolbar.Icon"
+                    android:layout_alignParentStart="true"
+                    android:contentDescription="@string/back"
+                    android:src="@drawable/ic_back" />
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    style="@style/TextAppearance.TaskSync.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/min_touch_target"
+                    android:layout_alignParentEnd="true"
+                    android:layout_toEndOf="@id/btnBack"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="@dimen/min_touch_target"
+                    android:text="@string/contact_support" />
+            </RelativeLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.TaskSync.Card.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_20">
+
+                <TextView
+                    android:id="@+id/tvHelper"
+                    style="@style/TextAppearance.TaskSync.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/space_16"
+                    android:text="@string/how_can_we_help_you_our_support_team_will_respond_withi"
+                    android:textColor="@color/text_secondary" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tvSupportRecipient"
+                style="@style/TextAppearance.TaskSync.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:gravity="start"
+                android:text="@string/support_email_configuration_placeholder"
+                android:textColor="@color/status_warning" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_20"
+                android:labelFor="@id/etSubject"
+                android:text="@string/subject" />
+
+            <EditText
+                android:id="@+id/etSubject"
+                style="@style/Widget.TaskSync.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_6"
+                android:imeOptions="actionNext"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/spPriority"
+                android:text="@string/priority" />
+
+            <Spinner
+                android:id="@+id/spPriority"
+                style="@style/Widget.TaskSync.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_6"
+                android:entries="@array/priority_levels"
+                android:importantForAutofill="no" />
+
+            <TextView
+                style="@style/TextAppearance.TaskSync.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:labelFor="@id/etMessage"
+                android:text="@string/message" />
+
+            <EditText
+                android:id="@+id/etMessage"
+                style="@style/Widget.TaskSync.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_6"
+                android:gravity="top|start"
+                android:imeOptions="flagNoEnterAction"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="6" />
+
+            <TextView
+                android:id="@+id/tvAttach"
+                style="@style/TextAppearance.TaskSync.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="start|center_vertical"
+                android:maxLines="2"
+                android:minHeight="@dimen/min_touch_target"
+                android:paddingStart="@dimen/space_12"
+                android:paddingEnd="@dimen/space_12"
+                android:text="@string/attach_files"
+                android:textColor="@color/interactive_emphasis"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:orientation="horizontal"
+                tools:ignore="ButtonOrder">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCancel"
+                    style="@style/Widget.TaskSync.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/cancel" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSubmit"
+                    style="@style/Widget.TaskSync.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:layout_weight="1"
+                    android:text="@string/submit" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</ScrollView>

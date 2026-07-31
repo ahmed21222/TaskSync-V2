@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:layout_margin="@dimen/space_2"
+    android:background="@drawable/bg_calendar_day_default"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackgroundBorderless"
+    android:minWidth="@dimen/min_touch_target"
+    android:minHeight="@dimen/min_touch_target">
+
+    <TextView
+        android:id="@+id/tvDayNumber"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="@string/text_26" />
+
+    <TextView
+        android:id="@+id/tvTaskBadge"
+        android:layout_width="@dimen/icon_small"
+        android:layout_height="@dimen/icon_small"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="@dimen/space_2"
+        android:background="@drawable/bg_calendar_task_badge"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="@string/text_2"
+        tools:visibility="visible" />
+
+</FrameLayout>

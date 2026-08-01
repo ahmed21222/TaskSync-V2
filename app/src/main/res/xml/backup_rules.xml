@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!-- Private user data and synchronization state must not leave the device. -->
+    
     <exclude
         domain="database"
         path="." />

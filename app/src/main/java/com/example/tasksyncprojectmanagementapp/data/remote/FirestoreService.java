@@ -26,15 +26,15 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/**
- * Blocking Firestore adapter intended for repository/Worker background
- * threads. No Activity, Fragment, or View is retained.
- */
+
+
+
+
 public final class FirestoreService implements RemoteSyncDataSource {
 
-    /**
-     * Canonical shape of {@code users/{uid}} used only while coordinating authentication.
-     */
+    
+
+
     public static final class UserProfile {
         public static final String SETUP_PENDING = "pending";
         public static final String SETUP_COMPLETE = "complete";
@@ -149,9 +149,9 @@ public final class FirestoreService implements RemoteSyncDataSource {
         return user == null ? null : user.getUid();
     }
 
-    /**
-     * Reads the canonical user profile from the server rather than a stale local cache.
-     */
+    
+
+
     public UserProfile fetchUserProfile(String uid) throws Exception {
         DocumentSnapshot snapshot = await(profileReference(uid).get(Source.SERVER));
         return snapshot.exists()
@@ -159,9 +159,9 @@ public final class FirestoreService implements RemoteSyncDataSource {
                 : UserProfile.missing();
     }
 
-    /**
-     * Creates or repairs {@code users/{uid}} without duplicating identical writes.
-     */
+    
+
+
     public UserProfile ensureUserProfile(
             FirebaseAuthService.UserIdentity identity,
             UserProfile desired,
@@ -320,10 +320,10 @@ public final class FirestoreService implements RemoteSyncDataSource {
         }
     }
 
-    /**
-     * Commits one already-bounded project batch. The caller owns chunking and
-     * only marks matching local snapshots synced after this method returns.
-     */
+    
+
+
+
     @Override
     public void writeProjects(String uid, List<RemoteProjectSnapshot> projects)
             throws RemoteDataException {
@@ -342,10 +342,10 @@ public final class FirestoreService implements RemoteSyncDataSource {
         awaitBatch(batch);
     }
 
-    /**
-     * Commits one already-bounded task batch. The caller owns chunking and
-     * only marks matching local snapshots synced after this method returns.
-     */
+    
+
+
+
     @Override
     public void writeTasks(String uid, List<RemoteTaskSnapshot> tasks)
             throws RemoteDataException {
@@ -373,8 +373,8 @@ public final class FirestoreService implements RemoteSyncDataSource {
     }
 
     private RemoteProjectSnapshot toProject(DocumentSnapshot document, String uid) {
-        // The document path is the authoritative cross-device identity. Legacy
-        // payload IDs are canonicalized in place instead of spawning a duplicate.
+        
+        
         String stableId = document.getId();
         String storedOwnerUid = document.getString("ownerUid");
         String ownerUid = uid;

@@ -1,11 +1,11 @@
 package com.example.tasksyncprojectmanagementapp.data.local;
 
-/**
- * SQLite names used by the local persistence layer.
- *
- * <p>The contract is deliberately independent from UI and Firebase classes so migrations and
- * DAOs share one source of truth.</p>
- */
+
+
+
+
+
+
 public final class DatabaseContract {
 
     public static final String DATABASE_NAME = "TaskSync.db";
@@ -27,7 +27,7 @@ public final class DatabaseContract {
         public static final String LEGACY_PASSWORD_ITERATIONS = "legacy_password_iterations";
         public static final String PASSWORD_RESET_REQUIRED = "password_reset_required";
 
-        // This name exists only for reading v4-v6 databases during the one-time v7 migration.
+        
         static final String LEGACY_PLAINTEXT_PASSWORD = "password";
 
         private Users() {
@@ -72,7 +72,7 @@ public final class DatabaseContract {
         public static final String UPDATED_AT = "updated_at";
         public static final String DELETED_AT = "deleted_at";
 
-        // This name exists only while converting the v4 title-based relationship.
+        
         static final String LEGACY_PROJECT_TITLE = "project_title";
 
         private Tasks() {
@@ -93,11 +93,11 @@ public final class DatabaseContract {
         }
     }
 
-    /**
-     * Lossless holding area for malformed v4-v6 deletion records whose owner or type cannot be
-     * proven. Quarantined rows are never synchronized until a future, explicit recovery path can
-     * assign them safely.
-     */
+    
+
+
+
+
     public static final class LegacyOrphanDeletions {
         public static final String TABLE = "legacy_orphan_deletions";
         public static final String ID = "legacy_deletion_id";

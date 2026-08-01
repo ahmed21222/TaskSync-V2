@@ -6,7 +6,7 @@ import android.os.Build;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
-/** Keeps the app-local night qualifier and Android 12+ system splash in sync. */
+
 final class AppearanceMode {
 
     private AppearanceMode() {

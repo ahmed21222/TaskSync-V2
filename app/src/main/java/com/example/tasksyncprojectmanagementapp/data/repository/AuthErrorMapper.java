@@ -17,9 +17,9 @@ import com.google.firebase.firestore.FirebaseFirestoreException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
-/**
- * Converts SDK failures into stable codes without exposing raw exception messages to the UI.
- */
+
+
+
 public final class AuthErrorMapper {
 
     private AuthErrorMapper() {

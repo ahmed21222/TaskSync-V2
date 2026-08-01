@@ -7,7 +7,7 @@ service cloud.firestore {
     }
 
     function isValidTimestamp(value) {
-      // Positive UTC milliseconds since the Unix epoch, capped at year 9999.
+      
       return value is number
         && value > 0
         && value <= 253402300799999;
@@ -209,8 +209,8 @@ service cloud.firestore {
         || oldData.updatedAt <= 0
         || data.updatedAt > oldData.updatedAt
         || data == oldData
-        // A legacy record may acquire the required sync metadata without
-        // fabricating a later business edit.
+        
+        
         || (!oldData.keys().hasAll([
             'stableId',
             'ownerUid',
@@ -223,7 +223,7 @@ service cloud.firestore {
     }
 
     function preservesDeletionState(data, oldData) {
-      // Once written, a tombstone is permanent and may only move forward.
+      
       return !oldData.keys().hasAny(['deletedAt'])
         || oldData.deletedAt == null
         || !(oldData.deletedAt is number)
@@ -233,8 +233,8 @@ service cloud.firestore {
     }
 
     function hasLiveProject(uid, projectId) {
-      // One access call per live task. Client task batches are capped at 20 so
-      // multi-document rule evaluation remains inside Firestore's access limit.
+      
+      
       let project = get(
         /databases/$(database)/documents/users/$(uid)/projects/$(projectId)
       ).data;
@@ -244,7 +244,7 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      // Owner reads and deletes remain available for legacy profile documents.
+      
       allow read, delete: if isOwner(uid);
       allow create: if isOwner(uid)
         && isValidProfile(request.resource.data, uid);
@@ -257,7 +257,7 @@ service cloud.firestore {
           || request.resource.data.updatedAt >= resource.data.updatedAt);
 
       match /projects/{projectId} {
-        // Legacy documents remain readable; deletions must use tombstones.
+        
         allow read: if isOwner(uid);
         allow create: if isOwner(uid)
           && isValidProject(request.resource.data, uid, projectId);
@@ -277,7 +277,7 @@ service cloud.firestore {
       }
 
       match /tasks/{taskId} {
-        // Legacy documents remain readable; deletions must use tombstones.
+        
         allow read: if isOwner(uid);
         allow create: if isOwner(uid)
           && isValidTask(request.resource.data, uid, taskId)
@@ -300,13 +300,13 @@ service cloud.firestore {
           );
       }
 
-      // Do not grant access to undeclared subcollections.
+      
       match /{document=**} {
         allow read, write: if false;
       }
     }
 
-    // Everything outside the per-user schema is denied by default.
+    
     match /{document=**} {
       allow read, write: if false;
     }

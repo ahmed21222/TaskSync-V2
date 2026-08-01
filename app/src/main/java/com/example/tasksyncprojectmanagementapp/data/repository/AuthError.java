@@ -2,9 +2,9 @@ package com.example.tasksyncprojectmanagementapp.data.repository;
 
 import com.example.tasksyncprojectmanagementapp.R;
 
-/**
- * Stable, non-sensitive authentication error codes presented through localized UI messages.
- */
+
+
+
 public enum AuthError {
     INVALID_INPUT,
     INVALID_CREDENTIALS,

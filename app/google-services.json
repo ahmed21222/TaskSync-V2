@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1070695054804",
+    "project_id": "tasksync-66487",
+    "storage_bucket": "tasksync-66487.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1070695054804:android:d56deebaf388d09a2a6a41",
+        "android_client_info": {
+          "package_name": "com.example.tasksyncprojectmanagementapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArfrV80IdJOJlMCZU-B5OdvGnlSVp_TIQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -12,9 +12,9 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.TimeZone;
 
-/**
- * Pure decision and identity policy for task deadline notifications.
- */
+
+
+
 public final class TaskNotificationPolicy {
 
     public enum Decision {
@@ -66,9 +66,9 @@ public final class TaskNotificationPolicy {
         return decide(dueDate, taskStatus, deletedAtMillis > 0L, todayIsoDate);
     }
 
-    /**
-     * A stable ID used to update or cancel the same task notification after rescheduling.
-     */
+    
+
+
     public static int stableNotificationId(String userStableId, String taskStableId) {
         String user = ValidationUtils.requireStableId(userStableId);
         String task = ValidationUtils.requireStableId(taskStableId);
@@ -80,13 +80,13 @@ public final class TaskNotificationPolicy {
         return id == 0 ? 1 : id;
     }
 
-    /**
-     * Fingerprints the state that produced a notification.
-     *
-     * <p>The current date is intentionally excluded. Therefore, an unchanged overdue task keeps
-     * the same fingerprint and is not re-notified on every worker run. Rescheduling or editing the
-     * task changes the fingerprint.</p>
-     */
+    
+
+
+
+
+
+
     public static String fingerprint(
             String userStableId,
             String taskStableId,

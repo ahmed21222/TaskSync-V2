@@ -2,10 +2,10 @@ package com.example.tasksyncprojectmanagementapp.data.remote;
 
 import java.util.List;
 
-/**
- * Injectable synchronization boundary so conflict/retry behavior can be
- * exercised with deterministic test doubles instead of live Firebase.
- */
+
+
+
+
 public interface RemoteSyncDataSource {
 
     String getCurrentUid();

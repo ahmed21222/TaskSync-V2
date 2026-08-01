@@ -24,13 +24,13 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
-/**
- * Authentication and UID-profile orchestration.
- *
- * <p>All SQLite and blocking Firebase work is serialized on a background executor. This keeps
- * registration/profile setup idempotent and prevents races between login, legacy migration, and
- * session restoration. Only non-sensitive result codes reach the main thread.</p>
- */
+
+
+
+
+
+
+
 public final class AuthRepository {
 
     public interface Callback<T> {
@@ -756,8 +756,8 @@ public final class AuthRepository {
                         identity.getUid()
                 );
                 if (validOfflineSession) {
-                    // Keep an established UID-bound session when connectivity disappears
-                    // between the server read and the profile transaction.
+                    
+                    
                     sessionManager.createFirebaseSession(
                             localUserId,
                             identity.getEmail(),

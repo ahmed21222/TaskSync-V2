@@ -38,15 +38,15 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Timestamp-aware, tombstone-preserving local/remote reconciliation.
- *
- * <p>The production singleton owns the process-wide execution lock and observable
- * state. The injected constructors remain available for deterministic tests.
- * Synchronization is deliberately blocking because {@code SyncWorker} invokes it
- * on a background thread. Dirty flags are cleared only with an expected
- * {@code updatedAt}, after the matching Firestore batch succeeds.</p>
- */
+
+
+
+
+
+
+
+
+
 public final class SyncRepository {
 
     public interface NetworkStatusProvider {
@@ -54,7 +54,7 @@ public final class SyncRepository {
     }
 
     private static final String TAG = "TaskSync";
-    // Each live task invokes one parent-document access in Firestore Security Rules.
+    
     private static final int RULE_CHECKED_TASK_BATCH_SIZE = 20;
     private static volatile SyncRepository instance;
 
@@ -90,10 +90,10 @@ public final class SyncRepository {
         return local;
     }
 
-    /**
-     * Injectable constructor for synchronization tests. App code must use
-     * {@link #getInstance(Context)} so every production run shares one lock.
-     */
+    
+
+
+
     public SyncRepository(
             AppDatabaseHelper databaseHelper,
             RemoteSyncDataSource remote,
@@ -118,10 +118,10 @@ public final class SyncRepository {
         return state;
     }
 
-    /**
-     * Serializes callers on this repository. Production code always uses the
-     * process singleton, so no two Firebase reconciliation runs can overlap.
-     */
+    
+
+
+
     public SyncResult syncNow(int localUserId, String expectedUid) {
         executionLock.lock();
         try {
@@ -296,12 +296,12 @@ public final class SyncRepository {
         }
     }
 
-    /**
-     * Converts v6 hard-delete queue entries into v7 tombstones before normal
-     * reconciliation. Current v7 deletes already have a local tombstone; this
-     * path is principally what prevents legacy remote documents from returning
-     * after an upgrade.
-     */
+    
+
+
+
+
+
     private void materializeDeletionIntents(
             int localUserId,
             Map<String, RemoteProjectSnapshot> remoteProjects,
@@ -323,8 +323,8 @@ public final class SyncRepository {
         for (PendingDeletion intent : intents) {
             String stableId = deletionStableId(intent);
             if (stableId.isEmpty()) {
-                // Keep malformed legacy deletion guards. Discarding one could allow an old
-                // device to recreate a record that this device can no longer identify safely.
+                
+                
                 logFailure("legacy_deletion_missing_stable_id");
                 continue;
             }
@@ -480,11 +480,11 @@ public final class SyncRepository {
         }
     }
 
-    /**
-     * Heals a valid partial-cloud state where a project tombstone committed but
-     * its child-task tombstone batch did not. A fresh device must be able to
-     * synthesize and upload those child tombstones without a legacy queue row.
-     */
+    
+
+
+
+
     private void materializeChildrenOfDeletedRemoteProjects(
             int localUserId,
             Map<String, RemoteProjectSnapshot> remoteProjects,
@@ -913,9 +913,9 @@ public final class SyncRepository {
                 remote.writeProjects(uid, remoteBatch);
                 verifyIdentityStillCurrent(localUserId, uid);
                 for (ProjectUpload upload : batch) {
-                    // The write has committed even if a concurrent local edit prevents its
-                    // dirty flag from being cleared. This snapshot is therefore a valid parent
-                    // boundary for task writes in the remainder of this run.
+                    
+                    
+                    
                     remoteById.put(upload.remote.getStableId(), upload.remote);
                     boolean markedSynced = projectDao.markSyncedIfUnchanged(
                             upload.local.getId(),
@@ -956,7 +956,7 @@ public final class SyncRepository {
             Map<String, RemoteProjectSnapshot> remoteProjectsById
     ) {
         if (task.isDeleted()) {
-            // Tombstones must remain uploadable even after their parent tombstone committed.
+            
             return true;
         }
         RemoteProjectSnapshot parent = remoteProjectsById.get(
@@ -1352,8 +1352,8 @@ public final class SyncRepository {
     }
 
     private void logFailure(String diagnostic) {
-        // Deliberately exclude exception messages, UIDs, emails, document
-        // values, and authentication material from logs.
+        
+        
         Log.w(TAG, "Synchronization diagnostic: " + diagnostic);
     }
 

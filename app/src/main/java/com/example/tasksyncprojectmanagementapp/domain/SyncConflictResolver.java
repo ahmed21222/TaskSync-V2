@@ -2,31 +2,31 @@ package com.example.tasksyncprojectmanagementapp.domain;
 
 import java.util.Objects;
 
-/**
- * Last-mutation-wins conflict policy with deletion-wins tombstones.
- *
- * <p>There is no restore operation in the application, so a tombstone always wins over a live
- * record regardless of timestamp. This prevents an offline live copy from resurrecting a deleted
- * item. When both sides have the same deletion state, their latest mutation timestamp decides.
- * Equal live/live or tombstone/tombstone timestamps are idempotent and perform no write.</p>
- */
+
+
+
+
+
+
+
+
 public final class SyncConflictResolver {
 
     public enum Resolution {
-        /** Upload the local value or tombstone; clear its dirty flag only after that write succeeds. */
+        
         UPLOAD_LOCAL,
-        /** Apply the remote value or tombstone to local storage. */
+        
         APPLY_REMOTE,
-        /** Both sides are already equivalent for conflict purposes. */
+        
         NO_ACTION
     }
 
     private SyncConflictResolver() {
     }
 
-    /**
-     * Resolves a record. A {@code null} side means that the record is absent on that side.
-     */
+    
+
+
     public static Resolution resolve(SyncRecordState local, SyncRecordState remote) {
         if (local == null && remote == null) {
             return Resolution.NO_ACTION;

@@ -19,17 +19,17 @@ public final class ProjectStatus {
     private ProjectStatus() {
     }
 
-    /**
-     * Normalizes a legacy value, defaulting unknown or empty values to {@link #ACTIVE}.
-     */
+    
+
+
     public static String normalize(String value) {
         String normalized = normalizeOrNull(value);
         return normalized == null ? ACTIVE : normalized;
     }
 
-    /**
-     * Normalizes a known legacy value and returns {@code null} for an unknown value.
-     */
+    
+
+
     public static String normalizeOrNull(String value) {
         String key = DataUtils.canonicalKey(value);
         switch (key) {

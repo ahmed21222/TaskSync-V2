@@ -5,12 +5,12 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * Canonical persisted synchronization states.
- *
- * <p>{@link #PENDING} means a record still requires an upload. A transient in-progress state is
- * deliberately normalized back to pending so an interrupted process cannot strand a record.</p>
- */
+
+
+
+
+
+
 public final class SyncStatus {
 
     public static final String PENDING = "pending";
@@ -25,9 +25,9 @@ public final class SyncStatus {
     private SyncStatus() {
     }
 
-    /**
-     * Normalizes a legacy value, defaulting unknown or empty values to {@link #PENDING}.
-     */
+    
+
+
     public static String normalize(String value) {
         String normalized = normalizeOrNull(value);
         return normalized == null ? PENDING : normalized;

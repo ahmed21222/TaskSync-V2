@@ -11,9 +11,9 @@ import com.example.tasksyncprojectmanagementapp.domain.SyncStatus;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Durable deletion intents and sync-work metadata.
- */
+
+
+
 public final class SyncMetadataDao {
 
     public static final String ENTITY_PROJECT = "project";

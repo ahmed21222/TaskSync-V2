@@ -2,10 +2,10 @@ package com.example.tasksyncprojectmanagementapp.data.remote;
 
 import java.util.Objects;
 
-/**
- * Immutable representation of a task document. The project relationship uses
- * the project's stable cross-device ID, never a device-local SQLite row ID.
- */
+
+
+
+
 public final class RemoteTaskSnapshot {
 
     private final String stableId;

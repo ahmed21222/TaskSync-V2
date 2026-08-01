@@ -166,7 +166,7 @@ public class TaskReminderWorker extends Worker {
                 notificationManager.notify(notificationId, notification.build());
                 history.edit().putString(historyKey, fingerprint).apply();
             } catch (SecurityException permissionChangedDuringWork) {
-                // Do not store the fingerprint; a later permission grant can retry this reminder.
+                
             }
         }
 

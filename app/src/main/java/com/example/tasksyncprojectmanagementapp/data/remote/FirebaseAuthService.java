@@ -14,18 +14,18 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/**
- * Small blocking adapter around Firebase Authentication.
- *
- * <p>Every blocking method must be called from a background executor. Passwords are accepted as
- * mutable character arrays and are never retained by this class, logged, or placed in Android
- * state objects. Firebase's Android API itself requires a transient {@link String}.</p>
- */
+
+
+
+
+
+
+
 public final class FirebaseAuthService {
 
-    /**
-     * Non-sensitive identity exposed to repositories instead of Firebase SDK objects or tokens.
-     */
+    
+
+
     public static final class UserIdentity {
         private final String uid;
         private final String email;
@@ -74,12 +74,12 @@ public final class FirebaseAuthService {
         return requireIdentity(result == null ? null : result.getUser());
     }
 
-    /**
-     * Creates an account that can only be recovered through Firebase's email reset flow.
-     *
-     * <p>This is used when a verified legacy password does not meet Firebase's current password
-     * policy. The random credential is never returned or persisted.</p>
-     */
+    
+
+
+
+
+
     public UserIdentity createRecoveryOnlyAccount(String email) throws Exception {
         char[] randomCredential = new char[40];
         try {

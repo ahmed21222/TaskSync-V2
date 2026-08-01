@@ -8,21 +8,21 @@ import java.util.Arrays;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * One-way verifier used only while migrating legacy local-only accounts to Firebase.
- */
+
+
+
 final class LegacyCredentialHasher {
 
     static final int ITERATIONS = 210_000;
     private static final int SALT_BYTES = 16;
     private static final int KEY_BITS = 256;
-    /*
-     * PBKDF2WithHmacSHA256 is only guaranteed by Android from API 26.
-     * TaskSync supports API 24, so the temporary migration verifier uses the
-     * platform-guaranteed PBKDF2WithHmacSHA1 implementation with a random salt
-     * and a high work factor. Firebase remains the permanent credential store,
-     * and this verifier is erased after migration.
-     */
+    
+
+
+
+
+
+
     private static final String ALGORITHM = "PBKDF2WithHmacSHA1";
 
     static final class Verifier {

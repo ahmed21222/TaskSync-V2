@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Spacing scale -->
+    
     <dimen name="space_2">2dp</dimen>
     <dimen name="space_4">4dp</dimen>
     <dimen name="space_6">6dp</dimen>
@@ -13,7 +13,7 @@
     <dimen name="space_28">28dp</dimen>
     <dimen name="space_32">32dp</dimen>
 
-    <!-- Shape system -->
+    
     <dimen name="radius_small">12dp</dimen>
     <dimen name="radius_medium">14dp</dimen>
     <dimen name="radius_card">16dp</dimen>
@@ -22,7 +22,7 @@
     <dimen name="stroke_thin">1dp</dimen>
     <dimen name="elevation_subtle">1dp</dimen>
 
-    <!-- Controls and icons -->
+    
     <dimen name="min_touch_target">48dp</dimen>
     <dimen name="control_height">52dp</dimen>
     <dimen name="button_height">52dp</dimen>

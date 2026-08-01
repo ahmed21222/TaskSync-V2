@@ -44,9 +44,9 @@ public final class TaskNotificationScheduler {
     private TaskNotificationScheduler() {
     }
 
-    /**
-     * Enables the daily reminder and performs one immediate state reconciliation.
-     */
+    
+
+
     public static void schedule(Context context) {
         Context appContext = context.getApplicationContext();
         SessionManager session = new SessionManager(appContext);
@@ -63,12 +63,12 @@ public final class TaskNotificationScheduler {
         );
     }
 
-    /**
-     * Recalculates the delay to 08:00 in the device's current local time zone.
-     *
-     * <p>Call this on app start and after a known time-zone change. Existing notification history
-     * is retained, so the immediate reconciliation remains idempotent.</p>
-     */
+    
+
+
+
+
+
     public static void reschedule(Context context) {
         Context appContext = context.getApplicationContext();
         SessionManager session = new SessionManager(appContext);
@@ -85,9 +85,9 @@ public final class TaskNotificationScheduler {
         );
     }
 
-    /**
-     * Enqueues a unique immediate recheck after a task mutation.
-     */
+    
+
+
     public static void requestImmediateCheck(Context context) {
         Context appContext = context.getApplicationContext();
         SessionManager session = new SessionManager(appContext);
@@ -97,9 +97,9 @@ public final class TaskNotificationScheduler {
         enqueueImmediate(appContext, session.getFirebaseUid());
     }
 
-    /**
-     * Cancels reminder work, posted reminders, and fingerprint history for the current user.
-     */
+    
+
+
     public static void cancel(Context context) {
         Context appContext = context.getApplicationContext();
         SessionManager session = new SessionManager(appContext);
@@ -267,7 +267,7 @@ public final class TaskNotificationScheduler {
                     cancelLegacyNotification(context, task.getId());
                 }
             } catch (RuntimeException ignored) {
-                // History below still contains enough information to cancel stable notifications.
+                
             }
         }
 

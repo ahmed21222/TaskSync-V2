@@ -15,9 +15,9 @@ import com.example.tasksyncprojectmanagementapp.domain.TaskStatus;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Owner-scoped project persistence, tombstones, conflict-safe remote application and progress.
- */
+
+
+
 public final class ProjectDao {
 
     private static final int MAX_TITLE_LENGTH = 200;
@@ -323,7 +323,7 @@ public final class ProjectDao {
                 ContentValues values;
                 if (remoteTombstoneDeletesLive
                         && safeUpdatedAt < existing.getUpdatedAt()) {
-                    // Deletion wins, but an older tombstone must not roll back newer live fields.
+                    
                     values = new ContentValues();
                     values.put(DatabaseContract.Projects.DELETED_AT, appliedUpdatedAt);
                     values.put(DatabaseContract.Projects.UPDATED_AT, appliedUpdatedAt);

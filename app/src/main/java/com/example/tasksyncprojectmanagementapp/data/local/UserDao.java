@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * User/profile persistence and narrowly scoped verification for pre-Firebase local accounts.
- */
+
+
+
 public final class UserDao {
 
     private static final int MAX_NAME_LENGTH = 120;
@@ -79,8 +79,8 @@ public final class UserDao {
                     continue;
                 }
                 if (matchedUserId != -1) {
-                    // Two legacy rows with the same canonical email and credential cannot be
-                    // assigned to one Firebase identity safely.
+                    
+                    
                     return -1;
                 }
                 matchedUserId = cursor.getInt(0);
@@ -152,7 +152,7 @@ public final class UserDao {
                 return -1;
             }
             if (byUid <= 0 && emailMatches.isAmbiguous()) {
-                // Never guess which legacy owner should receive a Firebase identity.
+                
                 return -1;
             }
             int byEmail = emailMatches.isUnique()
@@ -172,8 +172,8 @@ public final class UserDao {
                 String existingUid = getFirebaseUid(database, userId);
                 if (DataUtils.hasText(existingUid)
                         && !safeUid.equals(existingUid.trim())) {
-                    // Recreating a Firebase account with the same email must not transfer the
-                    // old UID's projects and tasks to the new account.
+                    
+                    
                     return -1;
                 }
                 if (!emailMatches.isAmbiguous()) {
@@ -220,11 +220,11 @@ public final class UserDao {
         }
     }
 
-    /**
-     * Links a specific row only when the caller already proved that row (a verified legacy
-     * credential or an established local session). This avoids guessing between canonical-email
-     * duplicates while still letting the selected legacy account finish Firebase migration.
-     */
+    
+
+
+
+
     public int ensureFirebaseUserForKnownLocalUser(
             int expectedUserId,
             String name,

@@ -71,11 +71,11 @@ public class SessionManager {
         TaskNotificationScheduler.reschedule(applicationContext);
     }
 
-    /**
-     * Persists only the non-sensitive identity needed to retry an interrupted profile setup.
-     *
-     * <p>A pending setup is intentionally not considered a logged-in application session.</p>
-     */
+    
+
+
+
+
     public void createPendingFirebaseSession(
             int userId,
             String email,

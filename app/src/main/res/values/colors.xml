@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- TaskSync brand identity -->
+    
     <color name="brand_primary">#0F766E</color>
     <color name="brand_primary_pressed">#115E59</color>
     <color name="brand_secondary">#14B8A6</color>
@@ -11,7 +11,7 @@
     <color name="on_brand_primary">#FFFFFF</color>
     <color name="on_brand_secondary">#171513</color>
 
-    <!-- Light-theme surfaces and typography -->
+    
     <color name="surface_background">#FAF7F2</color>
     <color name="surface_card">#FFFFFF</color>
     <color name="surface_secondary">#F3EFE9</color>
@@ -23,7 +23,7 @@
     <color name="border_default">#E7E2DA</color>
     <color name="border_strong">#D6D3D1</color>
 
-    <!-- Semantic colors -->
+    
     <color name="status_success">#16A34A</color>
     <color name="status_warning">@color/brand_gold</color>
     <color name="status_error">#B91C1C</color>
@@ -42,10 +42,10 @@
     <color name="on_status_in_progress">#FFFFFF</color>
     <color name="on_status_archived">#44403C</color>
 
-    <!-- Interaction colors -->
+    
     <color name="state_pressed_overlay">#1F0F766E</color>
 
-    <!-- Backward-compatible aliases used by existing Java and XML. -->
+    
     <color name="primary">@color/brand_primary</color>
     <color name="secondary_dark">@color/brand_primary</color>
     <color name="success">@color/status_success</color>

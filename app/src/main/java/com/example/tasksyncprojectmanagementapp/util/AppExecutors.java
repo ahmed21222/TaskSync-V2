@@ -9,9 +9,9 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Process-safe executors. No Activity, Fragment, View, or short-lived Context is retained.
- */
+
+
+
 public final class AppExecutors {
 
     public interface Cancellation {

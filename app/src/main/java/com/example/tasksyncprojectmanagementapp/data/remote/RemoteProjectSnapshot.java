@@ -2,11 +2,11 @@ package com.example.tasksyncprojectmanagementapp.data.remote;
 
 import java.util.Objects;
 
-/**
- * Immutable representation of a project document. Timestamps are UTC epoch
- * milliseconds and a {@code deletedAt} value of {@code 0} means the document
- * is not a tombstone.
- */
+
+
+
+
+
 public final class RemoteProjectSnapshot {
 
     private final String stableId;

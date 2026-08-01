@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <!-- Exclude private records, credentials, sessions, and sync metadata. -->
+        
         <exclude
             domain="database"
             path="." />
@@ -16,7 +16,7 @@
             path="." />
     </cloud-backup>
     <device-transfer>
-        <!-- Device-to-device transfer has the same privacy boundary as backup. -->
+        
         <exclude
             domain="database"
             path="." />

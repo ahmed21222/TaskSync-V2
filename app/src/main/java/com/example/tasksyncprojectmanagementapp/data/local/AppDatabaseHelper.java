@@ -23,9 +23,9 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Owns schema creation and non-destructive migrations. Data access belongs in the DAO classes.
- */
+
+
+
 public final class AppDatabaseHelper extends SQLiteOpenHelper {
 
     private static final String USERS_V7 = "users_v7";
@@ -53,8 +53,8 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
     public void onConfigure(SQLiteDatabase database) {
         super.onConfigure(database);
         database.setForeignKeyConstraintsEnabled(true);
-        // secure_delete returns a result row on Android's SQLite implementation. Using
-        // execSQL() here fails on some devices before onCreate()/onUpgrade() can run.
+        
+        
         try (Cursor cursor = database.rawQuery("PRAGMA secure_delete=ON", null)) {
             if (!cursor.moveToFirst() || cursor.getInt(0) != 1) {
                 throw new SQLiteException("Could not enable secure deletion");
@@ -94,7 +94,7 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
             database.execSQL(createLegacySyncDeletionsTableSql());
         }
         if (oldVersion < 7) {
-            // Some early/internal v6 builds did not create this table consistently.
+            
             database.execSQL(createLegacySyncDeletionsTableSql());
             migrateToV7(database);
         }
@@ -114,8 +114,8 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
         return "CREATE TABLE " + table + " (" +
                 DatabaseContract.Users.ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 DatabaseContract.Users.FULL_NAME + " TEXT NOT NULL, " +
-                // Runtime DAOs require a valid email. Nullable storage is retained solely so a
-                // legacy row with no email can survive migration without inventing an identity.
+                
+                
                 DatabaseContract.Users.EMAIL + " TEXT UNIQUE, " +
                 DatabaseContract.Users.PHONE + " TEXT NOT NULL DEFAULT '', " +
                 DatabaseContract.Users.USERNAME + " TEXT, " +
@@ -307,9 +307,7 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
                 DatabaseContract.LegacyOrphanDeletions.LEGACY_USER_ID + ")");
     }
 
-    /**
-     * Converts the v4 title relationship to numeric project IDs before the v7 rebuild.
-     */
+
     private static void migrateLegacyTitleRelationshipToV5(SQLiteDatabase database) {
         long now = DataUtils.nowUtcMillis();
         ensureColumn(
@@ -443,12 +441,12 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
     }
 
     private static void migrateToV7(SQLiteDatabase database) {
-        /*
-         * This is a verified copy-and-swap migration, not a destructive drop/recreate upgrade.
-         * SQLiteOpenHelper invokes onUpgrade inside its transaction: any insert, row-count, or
-         * foreign-key failure rolls the entire operation back to the intact legacy schema.
-         * Legacy tables are removed only after every row has copied successfully.
-         */
+        
+
+
+
+
+
         database.execSQL(createUsersTableSql(USERS_V7));
         database.execSQL(createProjectsTableSql(PROJECTS_V7, USERS_V7));
         database.execSQL(createTasksTableSql(TASKS_V7, PROJECTS_V7, USERS_V7));
@@ -502,9 +500,9 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
 
     private static void migrateToV8(SQLiteDatabase database) {
         database.execSQL(createLegacyOrphanDeletionsTableSql());
-        // A legacy-only row without a complete verifier cannot authenticate locally. Keep the
-        // row and its data, but force the safe Firebase reset/setup path instead of presenting it
-        // as a usable credential.
+        
+        
+        
         ContentValues requiresReset = new ContentValues();
         requiresReset.put(DatabaseContract.Users.PASSWORD_RESET_REQUIRED, 1);
         database.update(
@@ -545,9 +543,9 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
         )) {
             while (cursor.moveToNext()) {
                 int userId = cursor.getInt(0);
-                // Preserve the exact legacy value. Trimming here can collapse two distinct v6
-                // rows and either roll the upgrade back forever or make an email lookup select
-                // the wrong owner. Runtime Firebase paths still require a validated email.
+                
+                
+                
                 String email = cursor.isNull(2) ? null : cursor.getString(2);
                 String fullName = DataUtils.trimmed(cursor.getString(1));
                 if (!DataUtils.hasText(fullName)) {
@@ -577,7 +575,7 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
                 if (hasUniqueFirebaseIdentity) {
                     values.put(DatabaseContract.Users.FIREBASE_UID, firebaseUid);
                 } else {
-                    // A duplicated legacy UID cannot prove either row's ownership.
+                    
                     values.putNull(DatabaseContract.Users.FIREBASE_UID);
                 }
 
@@ -718,7 +716,7 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
                         DatabaseContract.Projects.FIREBASE_ID,
                         firebaseId
                 );
-                // Stable IDs are new in v7, so every migrated row must be published once.
+                
                 values.put(
                         DatabaseContract.Projects.SYNC_STATUS,
                         SyncStatus.PENDING
@@ -788,8 +786,8 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
                                 projectStableId
                         );
                     } else {
-                        // Preserve a dangling legacy task as an orphan instead of failing or
-                        // deleting it. Normal UI queries hide it; sync repair can inspect it.
+                        
+                        
                         values.putNull(DatabaseContract.Tasks.PROJECT_ID);
                         values.putNull(DatabaseContract.Tasks.PROJECT_STABLE_ID);
                     }
@@ -969,10 +967,10 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
     }
 
     private static void recalculateMigratedProjects(SQLiteDatabase database) {
-        // Keep the legacy timestamp while normalizing migrated derived values. Advancing it here
-        // could make a migrated local row overwrite a genuinely newer Firestore edit. The sync
-        // repository first merges remote records and then recalculates derived project state with
-        // a fresh timestamp when the effective state actually changes.
+        
+        
+        
+        
         try (Cursor projects = database.query(
                 DatabaseContract.Projects.TABLE,
                 new String[]{
@@ -1141,11 +1139,11 @@ public final class AppDatabaseHelper extends SQLiteOpenHelper {
         return value > 0L ? value : fallback;
     }
 
-    /**
-     * Legacy synced rows used the Firestore document ID as their remote identity.
-     * Keeping that ID as the new stable ID avoids publishing a duplicate document
-     * and, critically, lets an already queued deletion target the original record.
-     */
+    
+
+
+
+
     private static String migratedStableId(String firebaseId) {
         String candidate = DataUtils.trimmed(firebaseId);
         return ValidationUtils.isValidStableId(candidate)

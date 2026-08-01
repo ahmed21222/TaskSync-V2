@@ -46,7 +46,7 @@ public class ContactSupportActivity extends AppCompatActivity {
                                     Intent.FLAG_GRANT_READ_URI_PERMISSION
                             );
                         } catch (SecurityException ignored) {
-                            // The one-time URI grant can still be used by the composer.
+                            
                         }
                         tvAttach.setText(R.string.support_attachment_added);
                     }
@@ -172,8 +172,8 @@ public class ContactSupportActivity extends AppCompatActivity {
                 : combined;
     }
 
-    // The legacy int-flags overload is the only compatible API below Android 13 and is reached
-    // only behind the SDK check; Android 13+ uses PackageInfoFlags.
+    
+    
     @SuppressWarnings("deprecation")
     private String appVersionName() {
         try {

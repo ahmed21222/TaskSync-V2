@@ -47,15 +47,15 @@ public final class ProjectProgressCalculator {
 
         String resultingStatus;
         if (ProjectStatus.ARCHIVED.equals(currentStatus)) {
-            // Archiving is an explicit user lifecycle choice and is never undone automatically.
+            
             resultingStatus = ProjectStatus.ARCHIVED;
         } else if (totalTasks > 0 && completedTasks == totalTasks) {
             resultingStatus = ProjectStatus.COMPLETED;
         } else if (ProjectStatus.COMPLETED.equals(currentStatus)) {
-            // Reopening or adding an incomplete task reopens a previously completed project.
+            
             resultingStatus = ProjectStatus.ACTIVE;
         } else {
-            // In particular, an explicit at-risk status is preserved while work remains.
+            
             resultingStatus = currentStatus;
         }
 

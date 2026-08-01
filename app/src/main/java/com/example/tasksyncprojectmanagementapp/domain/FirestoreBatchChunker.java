@@ -5,9 +5,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Splits mutations into immutable batches with headroom below Firestore's hard write limit.
- */
+
+
+
 public final class FirestoreBatchChunker {
 
     public static final int DEFAULT_BATCH_SIZE = 400;

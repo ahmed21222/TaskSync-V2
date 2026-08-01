@@ -4,10 +4,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/**
- * Recalculates the local 08:00 reminder window after the device clock or time
- * zone changes. WorkManager itself persists the work across device restarts.
- */
+
+
+
+
 public final class TaskScheduleReceiver extends BroadcastReceiver {
 
     @Override

@@ -49,8 +49,8 @@ public final class SyncWorker extends Worker {
                 && session.isLoggedIn()
                 && localUserId == session.getUserId()
                 && expectedUid.equals(session.getFirebaseUid())) {
-            // Remote completion, deletion, and rescheduling must update stable notifications
-            // now, rather than leaving stale notices until the next daily worker run.
+            
+            
             TaskNotificationScheduler.requestImmediateCheck(getApplicationContext());
         }
         Data output = output(syncResult);

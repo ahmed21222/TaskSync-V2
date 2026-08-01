@@ -50,10 +50,10 @@ abstract class LocalRepositorySupport {
         return cancelledCancellation(cancelled);
     }
 
-    /**
-     * Stops future work immediately and closes the backing resource only after
-     * operations which already entered the disk executor have completed.
-     */
+    
+
+
+
     final void closeWhenIdle(Runnable closeAction) {
         if (closeAction == null) {
             throw new IllegalArgumentException("closeAction is required");

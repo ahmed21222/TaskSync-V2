@@ -8,10 +8,10 @@ import com.example.tasksyncprojectmanagementapp.domain.ProjectStatus;
 import com.example.tasksyncprojectmanagementapp.domain.TaskPriority;
 import com.example.tasksyncprojectmanagementapp.domain.TaskStatus;
 
-/**
- * Maps locale-independent stored values to localized UI labels and spinner
- * positions. Translated labels are never written to SQLite or Firestore.
- */
+
+
+
+
 public final class StatusDisplay {
 
     private StatusDisplay() {

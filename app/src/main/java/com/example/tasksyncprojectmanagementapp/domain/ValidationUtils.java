@@ -26,9 +26,9 @@ public final class ValidationUtils {
                 && position.getIndex() == value.length();
     }
 
-    /**
-     * Validates and returns the same canonical {@code yyyy-MM-dd} value.
-     */
+    
+
+
     public static String requireIsoDate(String value, String fieldName) {
         if (!isIsoDate(value)) {
             throw new IllegalArgumentException(safeFieldName(fieldName) + " must use yyyy-MM-dd");
@@ -54,9 +54,9 @@ public final class ValidationUtils {
         return trimmed;
     }
 
-    /**
-     * Validates an ID that is safe to use as a single Firestore document path segment.
-     */
+    
+
+
     public static String requireStableId(String value) {
         String id = requireText(
                 value,

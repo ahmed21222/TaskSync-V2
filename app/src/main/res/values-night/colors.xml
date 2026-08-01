@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand hues remain stable across themes. -->
+    
     <color name="brand_primary">#0F766E</color>
     <color name="brand_primary_pressed">#14B8A6</color>
     <color name="brand_secondary">#14B8A6</color>
@@ -11,7 +11,7 @@
     <color name="on_brand_primary">#FFFFFF</color>
     <color name="on_brand_secondary">#171513</color>
 
-    <!-- Dark-theme surfaces and typography -->
+    
     <color name="surface_background">#171513</color>
     <color name="surface_card">#26221F</color>
     <color name="surface_secondary">#332E2A</color>
@@ -23,14 +23,14 @@
     <color name="border_default">#44403C</color>
     <color name="border_strong">#57534E</color>
 
-    <!-- Semantic containers adapt to the dark surface. -->
+    
     <color name="status_success_container">#14532D</color>
     <color name="status_warning_container">#451A03</color>
     <color name="status_error_container">#450A0A</color>
     <color name="status_archived_container">#44403C</color>
     <color name="on_status_archived">#FAFAF9</color>
 
-    <!-- Backward-compatible aliases used by existing Java and XML. -->
+    
     <color name="primary">@color/brand_primary</color>
     <color name="secondary_dark">@color/brand_primary</color>
 </resources>

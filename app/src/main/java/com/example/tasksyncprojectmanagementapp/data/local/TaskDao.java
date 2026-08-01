@@ -16,9 +16,9 @@ import com.example.tasksyncprojectmanagementapp.domain.TaskStatus;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Owner/project-scoped task persistence and conflict-safe tombstone handling.
- */
+
+
+
 public final class TaskDao {
 
     private static final int MAX_TITLE_LENGTH = 200;
@@ -329,11 +329,11 @@ public final class TaskDao {
         );
     }
 
-    /**
-     * Bulk-sync variant. The coordinator recalculates all affected projects
-     * once after every remote task has been applied, avoiding intermediate
-     * progress values and timestamp churn.
-     */
+    
+
+
+
+
     public int upsertTaskFromRemoteDuringBulkSync(
             int userId,
             String stableId,
@@ -423,7 +423,7 @@ public final class TaskDao {
             }
             safeProjectStableId = project.getStableId();
         } else if (safeDeletedAt == 0L || safeProjectStableId.isEmpty()) {
-            // Orphans are retained only as remote tombstones with a stable parent reference.
+            
             return -1;
         }
 

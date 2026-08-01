@@ -2,10 +2,10 @@ package com.example.tasksyncprojectmanagementapp.sync;
 
 import java.util.Objects;
 
-/**
- * User-safe synchronization outcome. Technical exceptions are logged by the
- * repository but are never included in this value or shown directly.
- */
+
+
+
+
 public final class SyncResult {
 
     public enum Status {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Typography hierarchy -->
+    
     <style name="TextAppearance.TaskSync.Display" parent="TextAppearance.Material3.HeadlineLarge">
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">32sp</item>
@@ -41,7 +41,7 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <!-- Buttons -->
+    
     <style name="Widget.TaskSync.Button.Primary" parent="Widget.Material3.Button">
         <item name="android:minHeight">@dimen/button_height</item>
         <item name="android:minWidth">@dimen/min_touch_target</item>
@@ -96,7 +96,7 @@
         <item name="rippleColor">@color/state_pressed_overlay</item>
     </style>
 
-    <!-- Inputs -->
+    
     <style name="Widget.TaskSync.InputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:minHeight">@dimen/control_height</item>
         <item name="boxBackgroundColor">@color/surface_card</item>
@@ -144,7 +144,7 @@
         <item name="android:paddingEnd">@dimen/field_padding_horizontal</item>
     </style>
 
-    <!-- Cards, navigation, and chips -->
+    
     <style name="Widget.TaskSync.Card" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/surface_card</item>
         <item name="cardCornerRadius">@dimen/radius_card</item>
